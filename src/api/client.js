@@ -1,7 +1,16 @@
+const API_BASE = (import.meta.env.VITE_API_URL || '/api')
+
+function joinUrl(base, path) {
+  const b = String(base).replace(/\/+$/, '')
+  const p = String(path).replace(/^\/+/, '')
+  return `${b}/${p}`
+}
+
 export async function api(path, { method = 'GET', body, token } = {}) {
   const headers = { 'Content-Type': 'application/json' }
   if (token) headers['Authorization'] = `Bearer ${token}`
-  const res = await fetch(`/api${path}`, {
+  const url = joinUrl(API_BASE, path)
+  const res = await fetch(url, {
     method,
     headers,
     body: body ? JSON.stringify(body) : undefined
